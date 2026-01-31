@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walentynka 💘</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 30px 20px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+h1 {
+  color: #ff3366;
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 140px;
+}
+
+button {
+  width: 80%;
+  font-size: 22px;
+  padding: 15px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff3366;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.result {
+  animation: pop 0.6s ease;
+}
+
+.bears {
+  font-size: 70px;
+  margin: 20px 0;
+}
+
+.love {
+  font-size: 30px;
+  color: #ff3366;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Serduszka */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card" id="card">
+  <h1>Lena 💖</h1>
+  <h2>Czy zostaniesz moją walentynką?</h2>
+
+  <div class="buttons">
+    <button id="yes">Tak 💕</button>
+    <button id="no">Nie 🙈</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const hearts = document.getElementById("hearts");
+
+// uciekanie przy dotyku
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 60 - 30;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// klik TAK
+yesBtn.addEventListener("click", () => {
+  card.innerHTML = `
+    <div class="result">
+      <div class="bears">🧸💞🧸</div>
+      <div class="love">Kocham Cię bubuś ❤️</div>
+    </div>
+  `;
+});
+
+// serduszka
+for (let i = 0; i < 25; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  hearts.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
